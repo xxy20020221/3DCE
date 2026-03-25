@@ -1,0 +1,17 @@
+{
+  "stage": "stage1_coarse_collage",
+  "inputs": {
+    "boxes_path": "assets/3dce_examples/bboxes_vis.glb",
+    "bowl_path": "assets/3dce_examples/bowl.glb",
+    "flower_path": "assets/3dce_examples/flower.glb",
+    "bowl_image_path": "assets/3dce_examples/bowl.png",
+    "flower_image_path": "assets/3dce_examples/flower.png",
+    "combined_image_path": "assets/3dce_examples/combined.png"
+  },
+  "artifacts": {
+    "coarse_scene": "outputs/stage1_coarse_collage/coarse_collage.glb",
+    "bowl_aligned": "outputs/stage1_coarse_collage/bowl_aligned.glb",
+    "flower_aligned": "outputs/stage1_coarse_collage/flower_aligned.glb",
+    "metadata": "outputs/stage1_coarse_collage/coarse_collage.json"
+  }
+}

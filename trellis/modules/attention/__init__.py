@@ -1,6 +1,7 @@
 from typing import *
+import importlib.util
 
-BACKEND = 'flash_attn' 
+BACKEND = 'flash_attn'
 DEBUG = False
 
 def __from_env():
@@ -16,6 +17,11 @@ def __from_env():
         BACKEND = env_attn_backend
     if env_sttn_debug is not None:
         DEBUG = env_sttn_debug == '1'
+
+    if BACKEND == 'flash_attn' and importlib.util.find_spec('flash_attn') is None:
+        BACKEND = 'sdpa'
+    if BACKEND == 'xformers' and importlib.util.find_spec('xformers') is None:
+        BACKEND = 'sdpa'
 
     print(f"[ATTENTION] Using backend: {BACKEND}")
         
